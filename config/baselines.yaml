@@ -1,0 +1,35 @@
+# Baseline macro and model parameters for the Hormuz shock MVP
+
+baseline:
+  brent_usd_per_bbl: 120.0   # user-specified baseline
+  sa_cpi_yoy_pct: 3.5        # South Africa headline CPI, % y/y
+  sa_repo_rate_pct: 6.75     # SARB repo rate, %
+
+# Simple elasticities and coefficients for the toy model
+params:
+  # Oil supply / price response
+  oil_price_elasticity_to_supply: -0.25   # %Δprice ≈ k * %Δsupply (very rough)
+
+  # Mapping Hormuz capacity to effective global supply shock
+  hormuz_share_of_global_oil: 0.20        # ~20% of oil normally through Hormuz
+  reroute_fraction: 0.5                   # fraction of lost capacity that can be rerouted/mitigated
+
+  # Global inflation response
+  global_inflation_pp_per_10pct_oil: 0.3  # +0.3 percentage points CPI per +10% oil
+
+  # G7 growth drag
+  g7_growth_drag_pp_per_10pct_oil: 0.15   # -0.15 pp growth per +10% oil
+
+  # South Africa specifics
+  sa_fuel_weight_in_cpi: 0.05             # 5% of CPI basket (approx)
+  sa_food_weight_in_cpi: 0.15             # 15% of CPI basket (approx)
+  sa_oil_to_fuel_pass_through: 0.7        # 70% of oil move passes through to fuel
+  sa_oil_to_food_pass_through: 0.15       # some indirect impact via transport, fertilizer, etc.
+
+  # ZAR response and risk premium
+  zar_pct_change_per_10pct_oil: -1.5      # +10% oil → -1.5% ZAR vs USD (approx)
+  zar_additional_riskoff_move_pct: -3.0   # extra move in strong risk-off episode
+
+  # SARB reaction heuristic
+  sarb_hike_bias_if_cpi_above_target_pp: 1.0  # if CPI > target by >1pp, bias to hike/hold
+  sa_cpi_target_mid_pct: 4.5
